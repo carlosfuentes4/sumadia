@@ -1,0 +1,46 @@
+---
+import type { Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import Base from '@/layouts/Base.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import Hero from './sections/Hero.astro';
+import Problem from './sections/Problem.astro';
+import Solution from './sections/Solution.astro';
+import HowItWorks from './sections/HowItWorks.astro';
+import Preview from './sections/Preview.astro';
+import Resilience from './sections/Resilience.astro';
+import Impact from './sections/Impact.astro';
+import Business from './sections/Business.astro';
+import About from './sections/About.astro';
+import Pilot from './sections/Pilot.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <a
+    href="#main"
+    class="btn btn-primary fixed top-3 left-3 z-50 -translate-y-24 focus:translate-y-0"
+  >
+    {copy[lang].a11y.skip}
+  </a>
+  <Header lang={lang} />
+  <main id="main" tabindex="-1" class="outline-none">
+    <Hero lang={lang} />
+    <Problem lang={lang} />
+    <Solution lang={lang} />
+    <HowItWorks lang={lang} />
+    <Preview lang={lang} />
+    <Resilience lang={lang} />
+    <Impact lang={lang} />
+    <Business lang={lang} />
+    <About lang={lang} />
+    <Pilot lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>

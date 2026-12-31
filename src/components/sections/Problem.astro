@@ -1,0 +1,36 @@
+---
+import { EyeOff, MessagesSquare, Store } from '@lucide/astro';
+import type { Lang } from '@/config/site';
+import { copy } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { problem } = copy[Astro.props.lang];
+const icons = [MessagesSquare, Store, EyeOff];
+---
+
+<section class="section border-y border-line bg-white">
+  <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
+    <div>
+      <h2 class="text-title">{problem.title}</h2>
+      <p class="lead mt-5 max-w-[52ch]">{problem.body}</p>
+      <p class="mt-6 max-w-[52ch] text-sm leading-relaxed text-muted-ink">{problem.note}</p>
+    </div>
+    <ul class="divide-y divide-line border-y border-line">
+      {problem.items.map((item, i) => {
+        const Icon = icons[i]!;
+        return (
+          <li class="grid grid-cols-[auto_1fr] gap-x-5 py-7">
+            <Icon class="mt-0.5 size-6 text-green" aria-hidden="true" />
+            <div>
+              <h3 class="text-xl">{item.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted-ink">{item.body}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>

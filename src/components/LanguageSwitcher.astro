@@ -1,0 +1,39 @@
+---
+import { langs, paths, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  dark?: boolean;
+}
+
+const { lang, dark = false } = Astro.props;
+const names: Record<Lang, string> = { en: 'English', es: 'Español' };
+---
+
+<div
+  role="group"
+  aria-label={copy[lang].a11y.language}
+  class:list={[
+    'inline-flex rounded-control border p-0.5 text-sm font-semibold',
+    dark ? 'border-white/25' : 'border-line bg-white',
+  ]}
+>
+  {langs.map((l) => (
+    <a
+      href={paths[l]}
+      hreflang={l}
+      lang={l}
+      aria-label={`${l.toUpperCase()}, ${names[l]}`}
+      aria-current={l === lang ? 'page' : undefined}
+      class:list={[
+        'grid min-h-10 min-w-10 place-items-center rounded-lg px-2 transition-colors',
+        l === lang
+          ? dark ? 'bg-lime text-forest' : 'bg-surface text-forest'
+          : dark ? 'text-white hover:bg-white/10' : 'text-muted-ink hover:text-forest',
+      ]}
+    >
+      {l.toUpperCase()}
+    </a>
+  ))}
+</div>

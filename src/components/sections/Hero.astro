@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import { ArrowDown, QrCode } from '@lucide/astro';
+import { anchors, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import { examples } from '@/data/examples';
+import photo from '@/assets/images/local-kitchen.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { hero, status, illustrative } = copy[lang];
+const { events, event, ticket } = examples[lang];
+const night = events[0]!;
+---
+
+<section class="wrap grid items-center gap-12 pt-10 pb-18 md:pt-14 md:pb-24 lg:grid-cols-[1.12fr_1fr] lg:gap-16">
+  <div>
+    <h1 class="text-display">{hero.title}</h1>
+    <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-ink md:text-xl md:leading-relaxed">{hero.body}</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <a href={`#${anchors.pilot}`} class="btn btn-primary">{hero.primary}</a>
+      <a href={`#${anchors.how}`} class="btn btn-quiet">
+        {hero.secondary}<ArrowDown class="size-4" aria-hidden="true" />
+      </a>
+    </div>
+    <p class="mt-7 text-sm text-balance leading-relaxed text-muted-ink">{status}</p>
+  </div>
+
+  <div class="relative pb-20 sm:pb-16 lg:pl-8">
+    <Image
+      src={photo}
+      alt={hero.photoAlt}
+      widths={[400, 640, 900, 1230]}
+      sizes="(min-width: 1200px) 510px, (min-width: 1024px) 44vw, 92vw"
+      loading="eager"
+      fetchpriority="high"
+      class="aspect-[4/5] w-full rounded-panel object-cover object-top sm:aspect-[5/4] lg:aspect-[4/5]"
+    />
+    {/* Product concept: a digital ticket for the event being cooked for. */}
+    <div
+      role="img"
+      aria-label={`${illustrative}: ${ticket.label}. ${night.title}`}
+      class="absolute right-3 bottom-0 left-3 flex overflow-hidden rounded-card border border-line bg-white shadow-card select-none sm:right-auto sm:left-6 sm:w-[25rem] lg:left-0"
+    >
+      <div class="min-w-0 flex-1 p-4 sm:p-5">
+        <p class="text-xs text-muted-ink">{illustrative}</p>
+        <p class="mt-1.5 text-lg leading-tight font-bold tracking-[-0.025em] text-forest sm:text-xl">
+          {night.title}
+        </p>
+        <p class="mt-1.5 text-sm text-ink">{event.cause}</p>
+        <p class="mt-3 text-xs text-muted-ink">{night.date}</p>
+      </div>
+      <div class="flex w-24 shrink-0 flex-col items-center justify-center gap-2 border-l-2 border-dashed border-forest/25 bg-lime text-forest sm:w-28">
+        <QrCode class="size-11" stroke-width="1.5" />
+        <span class="text-[0.6875rem] font-semibold">{ticket.code}</span>
+      </div>
+    </div>
+  </div>
+</section>

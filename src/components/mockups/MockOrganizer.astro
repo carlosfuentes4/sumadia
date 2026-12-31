@@ -1,0 +1,56 @@
+---
+import type { Lang } from '@/config/site';
+import { examples } from '@/data/examples';
+
+interface Props {
+  lang: Lang;
+}
+
+const { organizer: o, events } = examples[Astro.props.lang];
+---
+
+<div class="flex h-full flex-col p-5 @lg:p-7">
+  <p class="text-2xl leading-tight font-bold tracking-[-0.03em] text-forest">{events[0]!.title}</p>
+  <p class="mt-1 text-sm text-muted-ink">{events[0]!.date}</p>
+
+  <div class="mt-6 grid gap-x-6 gap-y-4 @md:grid-cols-3">
+    {o.stats.map((stat) => (
+      <div class="flex items-baseline justify-between gap-3 @md:block">
+        <p class="text-sm text-muted-ink">{stat.label}</p>
+        <p class="text-xl font-bold tracking-[-0.02em] text-forest @md:mt-1">{stat.value}</p>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-6 h-3 overflow-hidden rounded-full bg-surface">
+    <div class="h-full rounded-full bg-green" style={`width:${o.progressValue}%`}></div>
+  </div>
+  <p class="mt-2 text-sm text-muted-ink">{o.progress}</p>
+
+  <div class="mt-6 grid gap-3 text-sm @md:grid-cols-2">
+    {o.payments.map((payment) => (
+      <div class="flex items-center justify-between rounded-xl bg-cream px-4 py-3.5">
+        <span class="font-medium text-ink">{payment.label}</span>
+        <span class="text-muted-ink">{payment.value}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-auto pt-7 text-sm">
+    <p class="font-semibold text-forest">{o.tableTitle}</p>
+    <div class="mt-2 grid grid-cols-[1fr_auto_auto] gap-x-6 tabular-nums @lg:gap-x-12">
+      <div class="col-span-3 grid grid-cols-subgrid border-b border-line py-2 text-xs text-muted-ink">
+        <span>{o.columns[0]}</span>
+        <span class="text-right">{o.columns[1]}</span>
+        <span class="text-right">{o.columns[2]}</span>
+      </div>
+      {o.rows.map((row) => (
+        <div class="col-span-3 grid grid-cols-subgrid border-b border-line py-3 last:border-0">
+          <span class="font-medium text-ink">{row.name}</span>
+          <span class="text-right text-ink">{row.sold}</span>
+          <span class="text-right text-ink">{row.cash}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,56 @@
+---
+import { HandHeart, Store, Users } from '@lucide/astro';
+import { site, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { solution } = copy[Astro.props.lang];
+const icons = [HandHeart, Store, Users];
+---
+
+<section class="on-dark section bg-forest text-white">
+  <div class="wrap">
+    <div class="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-20">
+      <h2 class="text-title whitespace-pre-line">{solution.title}</h2>
+      <p class="max-w-[52ch] text-lg leading-relaxed text-white/85">{solution.body}</p>
+    </div>
+
+    {/* Three participants meeting in one place. Lines run down on mobile, converge on desktop. */}
+    <div class="mt-14 md:mt-20">
+      <ul class="ml-5 border-l-2 border-lime/60 md:ml-0 md:grid md:grid-cols-3 md:gap-8 md:border-0">
+        {solution.nodes.map((node, i) => {
+          const Icon = icons[i]!;
+          return (
+            <li class="relative pb-9 pl-10 md:p-0 md:text-center">
+              <span class="absolute top-0 -left-[23px] grid size-11 place-items-center rounded-full bg-lime text-forest md:static md:mx-auto md:size-14">
+                <Icon class="size-5 md:size-6" aria-hidden="true" />
+              </span>
+              <h3 class="pt-2 text-xl md:mt-5 md:pt-0">{node.title}</h3>
+              <p class="mt-2 leading-relaxed text-white/85 md:mx-auto md:max-w-[28ch]">{node.body}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <svg
+        class="mt-6 hidden h-24 w-full text-lime/60 md:block"
+        viewBox="0 0 1200 100"
+        preserveAspectRatio="none"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path vector-effect="non-scaling-stroke" d="M194 0C194 70 600 30 600 100" />
+        <path vector-effect="non-scaling-stroke" d="M600 0V100" />
+        <path vector-effect="non-scaling-stroke" d="M1006 0C1006 70 600 30 600 100" />
+      </svg>
+      <div class="flex flex-col items-start gap-2 rounded-card bg-lime px-6 py-6 text-forest md:mx-auto md:max-w-2xl md:items-center md:py-8 md:text-center">
+        <span class="wordmark text-4xl leading-none md:text-5xl">{site.wordmark}</span>
+        <p class="font-medium md:text-lg">{solution.hub}</p>
+      </div>
+    </div>
+  </div>
+</section>

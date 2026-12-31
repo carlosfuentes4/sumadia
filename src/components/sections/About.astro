@@ -1,0 +1,26 @@
+---
+import { anchors, site, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { about } = copy[Astro.props.lang];
+---
+
+<section id={anchors.about} class="section">
+  <div class="wrap grid gap-10 lg:grid-cols-2 lg:gap-20">
+    <h2 class="text-title">{about.title}</h2>
+    <div>
+      <div class="max-w-[58ch] space-y-5 text-lg leading-relaxed">
+        {about.body.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <div class="mt-10 border-t border-forest/20 pt-6">
+        <p class="text-xl font-semibold tracking-[-0.015em] text-forest">{site.founder}</p>
+        <p class="mt-1 font-medium text-green">{about.founderRole}</p>
+        <p class="mt-1 text-muted-ink">{about.founderBio}</p>
+      </div>
+    </div>
+  </div>
+</section>

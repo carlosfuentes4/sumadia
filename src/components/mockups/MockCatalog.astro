@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { Search } from '@lucide/astro';
+import { site, type Lang } from '@/config/site';
+import { examples } from '@/data/examples';
+
+interface Props {
+  lang: Lang;
+}
+
+const { catalog, events } = examples[Astro.props.lang];
+---
+
+<div class="flex h-full flex-col bg-cream">
+  <div class="flex items-center gap-5 border-b border-line bg-white px-4 py-3 text-sm @2xl:px-6">
+    <span class="wordmark mr-auto text-lg text-forest">{site.wordmark}</span>
+    {catalog.nav.map((item, i) => (
+      <span class={i === 0 ? 'font-semibold text-forest' : 'text-muted-ink'}>{item}</span>
+    ))}
+  </div>
+  <div class="flex flex-1 flex-col px-4 py-6 @2xl:px-6">
+    <p class="max-w-[18ch] text-2xl leading-tight font-bold tracking-[-0.03em] text-forest @2xl:text-[2rem]">
+      {catalog.heading}
+    </p>
+    <div class="mt-5 flex flex-col gap-3 @2xl:flex-row @2xl:items-center">
+      <span class="flex h-11 shrink-0 items-center @2xl:flex-1 gap-2 rounded-control border border-line bg-white px-3 text-sm text-muted-ink">
+        <Search class="size-4 shrink-0" aria-hidden="true" />{catalog.search}
+      </span>
+      <div class="flex flex-wrap gap-2 text-sm">
+        {catalog.filters.map((filter, i) => (
+          <span
+            class:list={[
+              'rounded-lg px-3 py-2 font-medium',
+              i === 0 ? 'bg-forest text-white' : 'border border-line bg-white text-ink',
+            ]}
+          >
+            {filter}
+          </span>
+        ))}
+      </div>
+    </div>
+    <div class="mt-6 grid flex-1 gap-3 @2xl:grid-cols-3 @2xl:gap-4">
+      {events.map((event) => (
+        <div class="grid grid-cols-[96px_1fr] overflow-hidden rounded-xl border border-line bg-white @2xl:flex @2xl:flex-col">
+          <Image
+            src={event.image}
+            alt=""
+            widths={[240, 480]}
+            sizes="(min-width: 1024px) 240px, 200px"
+            class="h-full w-full object-cover @2xl:h-44 @2xl:min-h-0 @2xl:flex-1"
+          />
+          <div class="p-3 @2xl:flex @2xl:min-h-40 @2xl:flex-col @2xl:p-4">
+            <p class="leading-snug font-semibold text-forest">{event.title}</p>
+            <p class="mt-1 text-xs leading-relaxed text-muted-ink">
+              {event.date}<br />{event.place}
+            </p>
+            <p class="mt-2 text-sm font-semibold text-green @2xl:mt-auto @2xl:pt-3">{event.price}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>

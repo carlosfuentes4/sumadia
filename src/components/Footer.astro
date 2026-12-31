@@ -1,0 +1,54 @@
+---
+import { anchors, paths, site, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const links = [
+  { href: `#${anchors.how}`, label: t.nav.how },
+  { href: `#${anchors.impact}`, label: t.nav.impact },
+  { href: `#${anchors.about}`, label: t.nav.about },
+  { href: `#${anchors.pilot}`, label: t.nav.cta },
+];
+---
+
+<footer class="on-dark bg-forest text-white">
+  <div class="wrap">
+    <div class="grid gap-10 border-t border-white/20 py-12 md:grid-cols-[1.6fr_1fr_auto] md:py-14">
+      <div>
+        <a href={paths[lang]} aria-label={t.a11y.home} class="wordmark text-[1.7rem] leading-none">
+          {site.wordmark}
+        </a>
+        <p class="mt-4 max-w-[40ch] leading-relaxed text-white/85">{t.footer.description}</p>
+        <p class="mt-4 text-sm text-white/75">{t.footer.stage}</p>
+      </div>
+      <nav aria-label={t.a11y.footerNav}>
+        <ul>
+          {links.map((link) => (
+            <li>
+              <a href={link.href} class="inline-flex min-h-10 items-center hover:underline">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="flex flex-col items-start gap-5">
+        <LanguageSwitcher lang={lang} dark />
+        {site.contactEmail && (
+          <p>
+            <span class="block text-sm text-white/75">{t.footer.contact}</span>
+            <a href={`mailto:${site.contactEmail}`} class="break-all underline underline-offset-4">
+              {site.contactEmail}
+            </a>
+          </p>
+        )}
+      </div>
+    </div>
+  </div>
+</footer>

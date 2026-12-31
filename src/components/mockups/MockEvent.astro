@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { CalendarDays, MapPin, Minus, Plus, Utensils } from '@lucide/astro';
+import type { Lang } from '@/config/site';
+import { examples } from '@/data/examples';
+
+interface Props {
+  lang: Lang;
+}
+
+const { event, events } = examples[Astro.props.lang];
+const night = events[0]!;
+---
+
+<div class="flex h-full flex-col">
+  <Image
+    src={night.image}
+    alt=""
+    widths={[400, 800]}
+    sizes="(min-width: 1024px) 380px, 90vw"
+    class="aspect-[16/10] w-full object-cover"
+  />
+  <div class="flex flex-1 flex-col p-5">
+    <p class="text-2xl leading-tight font-bold tracking-[-0.03em] text-forest">{night.title}</p>
+    <p class="mt-1.5 text-ink">{event.cause}</p>
+    <div class="mt-4 space-y-2 text-sm text-muted-ink">
+      <p class="flex items-center gap-2"><CalendarDays class="size-4 text-green" />{night.date}</p>
+      <p class="flex items-center gap-2"><MapPin class="size-4 text-green" />{night.place}</p>
+      <p class="flex items-center gap-2"><Utensils class="size-4 text-green" />{event.includes}</p>
+    </div>
+    <div class="mt-auto pt-6">
+      <div class="flex items-center justify-between border-t border-line pt-4">
+        <div>
+          <p class="text-sm text-muted-ink">{event.ticket}</p>
+          <p class="text-lg font-bold text-forest">{night.price}</p>
+        </div>
+        <div class="flex items-center gap-3 rounded-control border border-line p-1.5 font-semibold text-forest">
+          <Minus class="size-4" />{event.quantity}<Plus class="size-4" />
+        </div>
+      </div>
+      <span class="mt-4 block rounded-control bg-forest py-3 text-center font-semibold text-white">
+        {event.action}
+      </span>
+      <p class="mt-2 text-center text-xs text-muted-ink">{event.note}</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+---
+import { Menu, X } from '@lucide/astro';
+import { anchors, paths, site, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
+const links = [
+  { href: `#${anchors.how}`, label: t.nav.how },
+  { href: `#${anchors.impact}`, label: t.nav.impact },
+  { href: `#${anchors.about}`, label: t.nav.about },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-cream">
+  <div class="wrap flex h-18 items-center gap-4">
+    <a
+      href={paths[lang]}
+      aria-label={t.a11y.home}
+      class="wordmark mr-auto py-2 text-[1.7rem] leading-none text-forest"
+    >
+      {site.wordmark}
+    </a>
+
+    <nav aria-label={t.a11y.mainNav} class="mr-4 hidden md:block">
+      <ul class="flex gap-1">
+        {links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 items-center px-3 font-medium text-ink transition-colors hover:text-green"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <LanguageSwitcher lang={lang} />
+    <a href={`#${anchors.pilot}`} class="btn btn-primary hidden min-h-11! text-[0.95rem]! md:inline-flex">
+      {t.nav.cta}
+    </a>
+
+    {/* Native disclosure: the menu opens without JavaScript. */}
+    <details class="group md:hidden" data-menu>
+      <summary
+        aria-label={t.a11y.menu}
+        class="grid size-11 cursor-pointer list-none place-items-center rounded-control border border-line bg-white text-forest [&::-webkit-details-marker]:hidden"
+      >
+        <Menu class="size-5 group-open:hidden" aria-hidden="true" />
+        <X class="hidden size-5 group-open:block" aria-hidden="true" />
+      </summary>
+      <nav
+        aria-label={t.a11y.mainNav}
+        class="absolute inset-x-0 top-full border-b border-line bg-cream px-5 pt-2 pb-6 shadow-card"
+      >
+        <ul>
+          {links.map((link) => (
+            <li class="border-b border-line">
+              <a href={link.href} class="flex min-h-14 items-center text-lg font-medium text-ink">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <a href={`#${anchors.pilot}`} class="btn btn-primary mt-5 w-full">{t.nav.cta}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (menu) {
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) menu.open = false;
+    });
+    document.addEventListener('click', (event) => {
+      if (!menu.contains(event.target as Node)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary')?.focus();
+      }
+    });
+  }
+</script>

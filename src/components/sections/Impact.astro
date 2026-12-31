@@ -1,0 +1,30 @@
+---
+import { Check } from '@lucide/astro';
+import { anchors, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import MockImpact from '../mockups/MockImpact.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const { impact } = copy[lang];
+---
+
+<section id={anchors.impact} class="section bg-surface">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+    <div>
+      <h2 class="text-title">{impact.title}</h2>
+      <p class="mt-5 max-w-[52ch] text-lg leading-relaxed">{impact.body}</p>
+      <ul class="mt-8 space-y-4">
+        {impact.points.map((point) => (
+          <li class="grid grid-cols-[auto_1fr] gap-3 leading-relaxed">
+            <Check class="mt-1 size-5 text-green" aria-hidden="true" />{point}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <MockImpact lang={lang} />
+  </div>
+</section>

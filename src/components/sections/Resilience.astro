@@ -1,0 +1,38 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '@/config/site';
+import { copy } from '@/i18n';
+import photo from '@/assets/images/community-volunteers.jpg';
+
+interface Props {
+  lang: Lang;
+}
+
+const { resilience } = copy[Astro.props.lang];
+---
+
+<section class="section">
+  <div class="wrap">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div>
+        <h2 class="text-title">{resilience.title}</h2>
+        <p class="lead mt-5 max-w-[52ch]">{resilience.body}</p>
+      </div>
+      <Image
+        src={photo}
+        alt={resilience.photoAlt}
+        widths={[400, 700, 1024]}
+        sizes="(min-width: 1024px) 560px, 92vw"
+        class="aspect-[3/2] w-full rounded-panel object-cover"
+      />
+    </div>
+    <dl class="mt-12 grid gap-8 md:grid-cols-3 lg:mt-16">
+      {resilience.items.map((item) => (
+        <div class="border-t-2 border-green pt-5">
+          <dt class="text-xl font-semibold tracking-[-0.015em] text-forest">{item.title}</dt>
+          <dd class="mt-2 leading-relaxed text-muted-ink">{item.body}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

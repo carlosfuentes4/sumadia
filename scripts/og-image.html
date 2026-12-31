@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- Source of public/og-en.png and public/og-es.png. Open with ?lang=en or ?lang=es and capture at 1200x630. -->
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: Inter;
+    font-weight: 100 900;
+    src: url('../node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2');
+  }
+  body {
+    margin: 0;
+    width: 1200px;
+    height: 630px;
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    background: #174c39;
+    color: #fff;
+    font-family: Inter;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 64px 48px 60px 64px;
+  }
+  b {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    color: #d5efa9;
+  }
+  h1 {
+    margin: 0;
+    font-size: 68px;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    margin: 0;
+    font-size: 25px;
+    line-height: 1.35;
+  }
+  img {
+    width: 440px;
+    height: 630px;
+    object-fit: cover;
+  }
+</style>
+<main>
+  <b>sumadia.</b>
+  <h1></h1>
+  <p></p>
+</main>
+<img src="../src/assets/images/local-kitchen.jpg" alt="" />
+<script>
+  const text = {
+    en: ['Stronger communities start with small actions.', 'Community-powered fundraising, starting in Honduras.'],
+    es: ['Las comunidades más fuertes comienzan con pequeñas acciones.', 'Recaudación comunitaria. Comenzamos en Honduras.'],
+  };
+  const [title, body] = text[new URLSearchParams(location.search).get('lang') || 'en'];
+  document.querySelector('h1').textContent = title;
+  document.querySelector('p').textContent = body;
+</script>

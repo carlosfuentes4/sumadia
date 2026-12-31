@@ -1,0 +1,39 @@
+---
+import { Mail } from '@lucide/astro';
+import { anchors, site, type Lang } from '@/config/site';
+import { copy } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { pilot } = copy[Astro.props.lang];
+const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent(pilot.subject)}`;
+---
+
+<section id={anchors.pilot} class="on-dark section bg-forest text-white">
+  <div class="wrap grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+    <div>
+      <h2 class="text-title">{pilot.title}</h2>
+      <p class="mt-5 max-w-[50ch] text-lg leading-relaxed text-white/85">{pilot.body}</p>
+      {site.contactEmail ? (
+        <>
+          <a href={mailto} class="btn btn-lime mt-8">
+            <Mail class="size-5" aria-hidden="true" />{pilot.cta}
+          </a>
+          <p class="mt-4 text-sm text-white/85">
+            {pilot.hint}{' '}
+            <a href={mailto} class="font-semibold break-all text-white underline underline-offset-4">{site.contactEmail}</a>.
+          </p>
+        </>
+      ) : (
+        <p class="mt-8 font-medium text-lime">{pilot.pending}</p>
+      )}
+    </div>
+    <ul class="divide-y divide-white/20 self-start border-y border-white/20">
+      {pilot.audiences.map((audience) => (
+        <li class="py-4 text-xl font-semibold tracking-[-0.015em]">{audience}</li>
+      ))}
+    </ul>
+  </div>
+</section>

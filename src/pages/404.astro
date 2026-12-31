@@ -1,0 +1,17 @@
+---
+import Base from '@/layouts/Base.astro';
+import { langs, paths, site } from '@/config/site';
+import { copy } from '@/i18n';
+---
+
+<Base lang="en" title={`404 | ${site.name}`} noindex>
+  <main class="wrap flex min-h-dvh flex-col justify-center gap-10 py-16">
+    <h1 class="wordmark text-3xl">{site.wordmark}</h1>
+    {langs.map((l) => (
+      <section lang={l}>
+        <h2 class="text-title">{copy[l].notFound.title}</h2>
+        <a class="btn btn-primary mt-5" href={paths[l]}>{copy[l].notFound.action}</a>
+      </section>
+    ))}
+  </main>
+</Base>
